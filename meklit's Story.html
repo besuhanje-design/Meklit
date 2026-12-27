@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[HER NAME] — A Personal Biography</title>
+
+  <!-- Google Fonts: Editorial Serif + Clean Sans + Script Accent -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       1. DESIGN TOKENS & BASE RESET
+       Color Palette: Warm Ivory, Soft Blush, Champagne Gold, Deep Burgundy
+       ============================================================ */
+    :root {
+      --ivory: #fdfaf5;
+      --ivory-soft: #f7f1e8;
+      --blush: #f2dfe2;
+      --blush-deep: #e3c1c7;
+      --gold: #c6a15b;
+      --gold-light: #e2c992;
+      --burgundy: #5e1d2f;
+      --burgundy-dark: #421220;
+      --ink: #2b1e22;
+      --muted: #6e5a60;
+      --white: #ffffff;
+      --border: rgba(198, 161, 91, 0.28);
+      --shadow-soft: 0 18px 45px rgba(66, 18, 32, 0.08);
+      --shadow-card: 0 10px 30px rgba(66, 18, 32, 0.06);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-script: 'Great Vibes', cursive;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Subtle floating editorial background orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .bg-orb--1 {
+      width: 380px;
+      height: 380px;
+      background: var(--blush);
+      top: -100px;
+      right: -80px;
+    }
+    .bg-orb--2 {
+      width: 320px;
+      height: 320px;
+      background: var(--gold-light);
+      bottom: 8%;
+      left: -100px;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 40px) scale(1.08); }
+    }
+
+    /* ============================================================
+       2. LOADING OVERLAY
+       ============================================================ */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .preloader-monogram {
+      font-family: var(--font-script);
+      font-size: 2.8rem;
+      color: var(--burgundy);
+      animation: pulseSoft 1.6s ease-in-out infinite;
+    }
+    .preloader-line {
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* ============================================================
+       3. NAVIGATION BAR
+       ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(253, 250, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 12px 0;
+      box-shadow: 0 4px 24px rgba(66, 18, 32, 0.06);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--burgundy);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: relative;
+      padding: 4px 0;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--burgundy);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--burgundy);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .music-btn:hover,
+    .music-btn.active {
+      background: var(--burgundy);
+      color: var(--ivory);
+      border-color: var(--burgundy);
+    }
+    .live-clock {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ivory-soft);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.8);
+    }
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.8px;
+      background: var(--burgundy);
+      transition: var(--transition);
+    }
+
+    /* ============================================================
+       4. SHARED EDITORIAL TYPOGRAPHY & DIVIDERS
+       ============================================================ */
+    section {
+      padding: 96px 0;
+      position: relative;
+    }
+    section.alt-bg {
+      background: linear-gradient(180deg, rgba(242, 223, 226, 0.25), rgba(247, 241, 232, 0.6));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--burgundy);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 20px auto 0;
+      max-width: 180px;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--gold-light);
+    }
+    .divider span {
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: var(--ivory);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 25px rgba(94, 29, 47, 0.22);
+      transition: var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(94, 29, 47, 0.3);
+    }
+
+    /* ============================================================
+       5. HERO SECTION
+       ============================================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-welcome {
+      font-family: var(--font-script);
+      font-size: clamp(1.8rem, 3vw, 2.3rem);
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 6vw, 4.8rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--burgundy);
+      margin-bottom: 20px;
+    }
+    .hero-intro {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .hero-date-pill {
+      font-size: 0.82rem;
+      color: var(--burgundy);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(242, 223, 226, 0.6);
+      border: 1px solid var(--border);
+    }
+    .hero-portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-portrait-frame {
+      position: relative;
+      width: min(420px, 100%);
+      aspect-ratio: 4 / 5;
+      border-radius: 220px 220px 28px 28px;
+      overflow: hidden;
+      border: 8px solid var(--white);
+      box-shadow: var(--shadow-soft);
+      background: var(--blush);
+    }
+    .hero-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+    .hero-portrait-frame:hover img {
+      transform: scale(1.03);
+    }
+    .hero-portrait-accent {
+      position: absolute;
+      inset: -16px -16px auto auto;
+      width: 120px;
+      height: 120px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    /* ============================================================
+       6. CARDS & GRID LAYOUTS
+       ============================================================ */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--gold);
+    }
+    .card-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      list-style: none;
+    }
+    .tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--ivory-soft);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--burgundy);
+    }
+
+    /* Background info list */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 32px;
+    }
+    .info-item {
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .info-item strong {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .info-item span {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--burgundy);
+    }
+
+    /* ============================================================
+       7. INTERACTIVE VERTICAL TIMELINE (HER JOURNEY)
+       ============================================================ */
+    .timeline {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--gold-light);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 0 36px 40px;
+    }
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+    .timeline-item:nth-child(even) {
+      left: 50%;
+      text-align: left;
+    }
+    .timeline-dot {
+      position: absolute;
+      top: 10px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ivory);
+      border: 3px solid var(--gold);
+      z-index: 2;
+      transition: var(--transition);
+    }
+    .timeline-item:nth-child(odd) .timeline-dot { right: -8px; }
+    .timeline-item:nth-child(even) .timeline-dot { left: -8px; }
+    .timeline-item.active .timeline-dot,
+    .timeline-item:hover .timeline-dot {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      transform: scale(1.2);
+    }
+    .timeline-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .timeline-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .timeline-year {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .timeline-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--burgundy);
+      margin: 6px 0 8px;
+    }
+    .timeline-extra {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s ease, opacity 0.45s ease, margin-top 0.35s ease;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .timeline-item.active .timeline-extra {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+    .timeline-hint {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--burgundy);
+      opacity: 0.75;
+    }
+
+    /* ============================================================
+       8. QUOTE CALLOUT
+       ============================================================ */
+    .quote-box {
+      margin-top: 32px;
+      padding: 36px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: var(--ivory);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .quote-box blockquote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      line-height: 1.45;
+      max-width: 720px;
+      margin: 0 auto 12px;
+    }
+    .quote-box cite {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-style: normal;
+    }
+
+    /* ============================================================
+       9. PHOTO GALLERY & LIGHTBOX
+       ============================================================ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 4px solid var(--white);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      background: var(--blush);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s ease;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(66, 18, 32, 0.72), transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      color: var(--ivory);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-overlay span {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+    }
+    .gallery-overlay small {
+      font-size: 0.78rem;
+      color: var(--gold-light);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 12, 18, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox-content {
+      max-width: 820px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+    }
+    .lightbox-content img {
+      max-height: 75vh;
+      margin: 0 auto 14px;
+      border-radius: var(--radius-md);
+      border: 4px solid rgba(255, 255, 255, 0.9);
+    }
+    .lightbox-caption {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ivory);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--ivory);
+      font-size: 1.6rem;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover {
+      background: var(--gold);
+      color: var(--burgundy-dark);
+    }
+
+    /* ============================================================
+       10. PERSONAL LETTER SECTION
+       ============================================================ */
+    .letter-paper {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(32px, 6vw, 64px);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    .letter-paper::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(198, 161, 91, 0.25);
+      border-radius: calc(var(--radius-lg) - 8px);
+      pointer-events: none;
+    }
+    .letter-salutation {
+      font-family: var(--font-script);
+      font-size: 2.4rem;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+    }
+    .letter-paper p {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .letter-signoff {
+      margin-top: 28px;
+      text-align: right;
+    }
+    .letter-signoff span {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--muted);
+    }
+    .letter-signoff strong {
+      font-family: var(--font-script);
+      font-size: 2.1rem;
+      font-weight: 400;
+      color: var(--burgundy);
+    }
+
+    /* ============================================================
+       11. FOOTER & BACK TO TOP
+       ============================================================ */
+    footer {
+      background: var(--burgundy-dark);
+      color: var(--ivory);
+      text-align: center;
+      padding: 64px 0 36px;
+    }
+    .footer-name {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .footer-message {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      color: rgba(253, 250, 245, 0.78);
+      font-size: 0.95rem;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(253, 250, 245, 0.55);
+      border-top: 1px solid rgba(226, 201, 146, 0.2);
+      padding-top: 24px;
+      margin-top: 24px;
+    }
+    #backToTop {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: var(--ivory);
+      border: 1px solid var(--gold-light);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 900;
+    }
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #backToTop:hover {
+      background: var(--gold);
+      color: var(--burgundy-dark);
+    }
+
+    /* ============================================================
+       12. RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(253, 250, 245, 0.98);
+        padding: 20px 0 28px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      .live-clock {
+        display: none;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 44px;
+      }
+      .hero-intro {
+        margin: 0 auto 28px;
+      }
+      .hero-meta {
+        justify-content: center;
+      }
+      .grid-3,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 72px 0;
+      }
+      .grid-2,
+      .info-grid,
+      .grid-3,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline::before {
+        left: 18px;
+      }
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding: 0 0 32px 48px;
+        text-align: left !important;
+      }
+      .timeline-dot {
+        left: 10px !important;
+        right: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Subtle floating background accents -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+
+  <!-- Loading Animation -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-monogram">[HER NAME]</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <!-- EDIT: Replace [HER NAME] with her name or monogram -->
+      <a href="#home" class="nav-brand">[HER NAME]</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#personality">Personality</a></li>
+        <li><a href="#dreams">Dreams</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#letter">Letter</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="live-clock" id="liveClock" aria-live="polite">Loading time...</span>
+        <button class="music-btn" id="musicToggle" type="button" aria-pressed="false" title="Toggle soft ambient music">
+          <span id="musicIcon">&#9834;</span>
+          <span id="musicText">Music Off</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         1. HERO SECTION
+         ============================================================ -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <!-- EDIT: Welcome message -->
+          <p class="hero-welcome">Welcome to the story of</p>
+          <!-- EDIT: Full Name -->
+          <h1 class="hero-name">[HER FULL NAME]</h1>
+          <!-- EDIT: Inspiring introduction -->
+          <p class="hero-intro">
+            [EDIT: Write a short, inspiring introduction celebrating who she is, the warmth she brings to others, and the chapter of life this digital magazine honors.]
+          </p>
+          <div class="hero-meta">
+            <a href="#about" class="btn-primary">Discover Her Story <span>&rarr;</span></a>
+            <span class="hero-date-pill" id="heroDate">Today</span>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap reveal">
+          <div class="hero-portrait-accent" aria-hidden="true"></div>
+          <div class="hero-portrait-frame">
+            <!-- EDIT: Replace the src attribute with her portrait image path, e.g. src="portrait.jpg" -->
+            <img
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f2dfe2'/%3E%3Cstop offset='100%25' stop-color='%23e8d5c4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='1000' fill='url(%23g)'/%3E%3Ccircle cx='400' cy='380' r='130' fill='none' stroke='%23c6a15b' stroke-width='3' opacity='0.7'/%3E%3Ctext x='400' y='392' text-anchor='middle' font-family='Georgia, serif' font-size='44' fill='%235e1d2f'%3EPortrait%3C/text%3E%3Ctext x='400' y='560' text-anchor='middle' font-family='sans-serif' font-size='22' fill='%236e5a60'%3E[Replace with her portrait]%3C/text%3E%3C/svg%3E"
+              alt="Portrait of [HER NAME]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. ABOUT HER
+         ============================================================ -->
+    <section id="about" class="alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter One</span>
+          <h2 class="section-title">About Her</h2>
+          <p class="section-subtitle">[EDIT: A one-line subtitle summarizing her spirit and presence.]</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card reveal">
+            <span class="card-label">Personal Introduction</span>
+            <h3>Who She Is</h3>
+            <p>[EDIT: Share a warm personal introduction—how she moves through the world, what people notice first, and the story behind this tribute.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Personality &amp; Character</span>
+            <h3>Heart &amp; Presence</h3>
+            <p>[EDIT: Describe her character traits—kindness, curiosity, resilience, humor, thoughtfulness, or any qualities that define her.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">What Makes Her Unique</span>
+            <h3>Her Signature Spark</h3>
+            <p>[EDIT: Write about the small habits, perspectives, or talents that make her unmistakably herself.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Values &amp; Beliefs</span>
+            <h3>What Guides Her</h3>
+            <p>[EDIT: List the principles and values she holds close—such as honesty, compassion, family, learning, or creativity.]</p>
+            <ul class="tag-list">
+              <li class="tag">[Value 1]</li>
+              <li class="tag">[Value 2]</li>
+              <li class="tag">[Value 3]</li>
+              <li class="tag">[Value 4]</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. HER BACKGROUND
+         ============================================================ -->
+    <section id="background">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Two</span>
+          <h2 class="section-title">Her Background</h2>
+          <p class="section-subtitle">[EDIT: Where her story began and the roots that shaped her.]</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="card reveal" style="margin-bottom: 28px;">
+          <div class="info-grid">
+            <div class="info-item">
+              <strong>Birthplace</strong>
+              <span>[EDIT: City, Country]</span>
+            </div>
+            <div class="info-item">
+              <strong>Date of Birth (Optional)</strong>
+              <span>[EDIT: Month Day, Year or leave blank]</span>
+            </div>
+            <div class="info-item">
+              <strong>Family Background</strong>
+              <span>[EDIT: Brief note on her family]</span>
+            </div>
+            <div class="info-item">
+              <strong>Cultural Background</strong>
+              <span>[EDIT: Heritage, traditions, or languages]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card reveal">
+            <span class="card-label">Childhood</span>
+            <h3>Early Years</h3>
+            <p>[EDIT: Share favorite childhood stories, places she grew up, games she loved, or early memories.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Shaping Moments</span>
+            <h3>Experiences That Shaped Her</h3>
+            <p>[EDIT: Describe important experiences, moves, friendships, or lessons that helped shape her outlook.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. HER JOURNEY (INTERACTIVE VERTICAL TIMELINE)
+         ============================================================ -->
+    <section id="journey" class="alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Three</span>
+          <h2 class="section-title">Her Journey</h2>
+          <p class="section-subtitle">Select any milestone below to read more about that chapter.</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item active reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card" tabindex="0" role="button" aria-expanded="true">
+              <span class="timeline-year">[YEAR / ERA]</span>
+              <h3>[Childhood Memory Title]</h3>
+              <p>[EDIT: Short summary of this early chapter.]</p>
+              <div class="timeline-extra">
+                [EDIT: Add extra details, a favorite story, or a reflection about why this memory matters.]
+              </div>
+              <span class="timeline-hint">Click to toggle details</span>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card" tabindex="0" role="button" aria-expanded="false">
+              <span class="timeline-year">[YEAR / ERA]</span>
+              <h3>[School Journey Milestone]</h3>
+              <p>[EDIT: Short summary of a meaningful school moment.]</p>
+              <div class="timeline-extra">
+                [EDIT: Add details about classes, teachers, friendships, or activities from this time.]
+              </div>
+              <span class="timeline-hint">Click to toggle details</span>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card" tabindex="0" role="button" aria-expanded="false">
+              <span class="timeline-year">[YEAR / ERA]</span>
+              <h3>[Personal Milestone]</h3>
+              <p>[EDIT: Short summary of a proud turning point.]</p>
+              <div class="timeline-extra">
+                [EDIT: Add details about how she grew, what she learned, or who celebrated with her.]
+              </div>
+              <span class="timeline-hint">Click to toggle details</span>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card" tabindex="0" role="button" aria-expanded="false">
+              <span class="timeline-year">[YEAR / PRESENT]</span>
+              <h3>[Recent Life Experience]</h3>
+              <p>[EDIT: Short summary of where her story stands today.]</p>
+              <div class="timeline-extra">
+                [EDIT: Add details about current projects, passions, or exciting next steps.]
+              </div>
+              <span class="timeline-hint">Click to toggle details</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. EDUCATION
+         ============================================================ -->
+    <section id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Four</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-subtitle">[EDIT: Her learning path, curiosity, and academic ambitions.]</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <span class="card-label">Schools Attended</span>
+            <h3>Academic Path</h3>
+            <p>[EDIT: List the schools she has attended and the years spent at each.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Interests &amp; Favorites</span>
+            <h3>Favorite Subjects</h3>
+            <p>[EDIT: Highlight her favorite subjects, clubs, and academic interests.]</p>
+            <ul class="tag-list">
+              <li class="tag">[Subject 1]</li>
+              <li class="tag">[Subject 2]</li>
+              <li class="tag">[Subject 3]</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Achievements &amp; Goals</span>
+            <h3>Future Ambitions</h3>
+            <p>[EDIT: Share academic milestones and where she hopes her education will take her next.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. HER ACHIEVEMENTS
+         ============================================================ -->
+    <section id="achievements" class="alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Five</span>
+          <h2 class="section-title">Her Achievements</h2>
+          <p class="section-subtitle">[EDIT: Moments of dedication, leadership, and personal pride.]</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <span class="card-label">Awards &amp; Honors</span>
+            <h3>[EDIT: Award Title]</h3>
+            <p>[EDIT: Year and brief note on what this award recognized.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Certificates</span>
+            <h3>[EDIT: Certificate Name]</h3>
+            <p>[EDIT: Issuing organization, year, and skill earned.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Leadership</span>
+            <h3>[EDIT: Leadership Role]</h3>
+            <p>[EDIT: Describe how she led, organized, or supported others.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Accomplishment</span>
+            <h3>[EDIT: Key Milestone]</h3>
+            <p>[EDIT: Share a project, competition, or creative work she completed.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Personal Success</span>
+            <h3>[EDIT: Personal Win]</h3>
+            <p>[EDIT: Celebrate a goal she achieved through patience and effort.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Community &amp; Service</span>
+            <h3>[EDIT: Contribution]</h3>
+            <p>[EDIT: Note any volunteer work or ways she has helped her community.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. HER PERSONALITY
+         ============================================================ -->
+    <section id="personality">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Six</span>
+          <h2 class="section-title">Her Personality</h2>
+          <p class="section-subtitle">[EDIT: The joys, hobbies, and little things that light up her days.]</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <span class="card-label">Strengths</span>
+            <h3>What She Brings</h3>
+            <p>[EDIT: List her greatest strengths and the qualities others admire.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Hobbies &amp; Activities</span>
+            <h3>How She Spends Time</h3>
+            <p>[EDIT: Mention her favorite hobbies, sports, arts, music, or weekend activities.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Simple Joys</span>
+            <h3>Things That Make Her Happy</h3>
+            <p>[EDIT: Share favorite foods, songs, seasons, places, or everyday moments.]</p>
+          </article>
+        </div>
+
+        <div class="quote-box reveal">
+          <blockquote>&ldquo;[EDIT: Insert one of her favorite quotes or a line that captures her spirit.]&rdquo;</blockquote>
+          <cite>&mdash; [EDIT: Quote Author]</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. HER DREAMS AND ASPIRATIONS
+         ============================================================ -->
+    <section id="dreams" class="alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Seven</span>
+          <h2 class="section-title">Her Dreams &amp; Aspirations</h2>
+          <p class="section-subtitle">[EDIT: Looking ahead toward the future she is building.]</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card reveal">
+            <span class="card-label">Future Goals &amp; Career</span>
+            <h3>Where She Is Heading</h3>
+            <p>[EDIT: Share her career ambitions, creative goals, or causes she wants to contribute to.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Places to Visit</span>
+            <h3>Dream Destinations</h3>
+            <p>[EDIT: List the cities, countries, or landscapes she dreams of exploring.]</p>
+            <ul class="tag-list">
+              <li class="tag">[Destination 1]</li>
+              <li class="tag">[Destination 2]</li>
+              <li class="tag">[Destination 3]</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Personal Growth</span>
+            <h3>The Person She Hopes to Become</h3>
+            <p>[EDIT: Describe the kind of leader, friend, learner, or creator she aspires to be.]</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-label">Vision</span>
+            <h3>Her Vision for Tomorrow</h3>
+            <p>[EDIT: Capture her hopes for the next five to ten years in her own words or yours.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         9. PHOTO GALLERY (WITH LIGHTBOX)
+         ============================================================ -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Eight</span>
+          <h2 class="section-title">Photo Gallery</h2>
+          <p class="section-subtitle">Click any frame to view it up close. Replace the placeholder images with your own photos.</p>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- EDIT: Replace src and data-caption for each gallery item -->
+          <figure class="gallery-item reveal" data-caption="[EDIT: Photo 1 Caption &amp; Year]">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23f2dfe2'/%3E%3Ctext x='300' y='365' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%235e1d2f'%3EMemory 01%3C/text%3E%3Ctext x='300' y='405' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%236e5a60'%3E[Replace image]%3C/text%3E%3C/svg%3E" alt="Gallery photo 1 placeholder" />
+            <figcaption class="gallery-overlay">
+              <span>[EDIT: Memory 01]</span>
+              <small>[Year]</small>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-caption="[EDIT: Photo 2 Caption &amp; Year]">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23efe4d4'/%3E%3Ctext x='300' y='365' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%235e1d2f'%3EMemory 02%3C/text%3E%3Ctext x='300' y='405' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%236e5a60'%3E[Replace image]%3C/text%3E%3C/svg%3E" alt="Gallery photo 2 placeholder" />
+            <figcaption class="gallery-overlay">
+              <span>[EDIT: Memory 02]</span>
+              <small>[Year]</small>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-caption="[EDIT: Photo 3 Caption &amp; Year]">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23e9d6dc'/%3E%3Ctext x='300' y='365' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%235e1d2f'%3EMemory 03%3C/text%3E%3Ctext x='300' y='405' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%236e5a60'%3E[Replace image]%3C/text%3E%3C/svg%3E" alt="Gallery photo 3 placeholder" />
+            <figcaption class="gallery-overlay">
+              <span>[EDIT: Memory 03]</span>
+              <small>[Year]</small>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-caption="[EDIT: Photo 4 Caption &amp; Year]">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23f4eae1'/%3E%3Ctext x='300' y='365' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%235e1d2f'%3EMemory 04%3C/text%3E%3Ctext x='300' y='405' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%236e5a60'%3E[Replace image]%3C/text%3E%3C/svg%3E" alt="Gallery photo 4 placeholder" />
+            <figcaption class="gallery-overlay">
+              <span>[EDIT: Memory 04]</span>
+              <small>[Year]</small>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-caption="[EDIT: Photo 5 Caption &amp; Year]">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23edd8dc'/%3E%3Ctext x='300' y='365' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%235e1d2f'%3EMemory 05%3C/text%3E%3Ctext x='300' y='405' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%236e5a60'%3E[Replace image]%3C/text%3E%3C/svg%3E" alt="Gallery photo 5 placeholder" />
+            <figcaption class="gallery-overlay">
+              <span>[EDIT: Memory 05]</span>
+              <small>[Year]</small>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" data-caption="[EDIT: Photo 6 Caption &amp; Year]">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23e8dfd3'/%3E%3Ctext x='300' y='365' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='%235e1d2f'%3EMemory 06%3C/text%3E%3Ctext x='300' y='405' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%236e5a60'%3E[Replace image]%3C/text%3E%3C/svg%3E" alt="Gallery photo 6 placeholder" />
+            <figcaption class="gallery-overlay">
+              <span>[EDIT: Memory 06]</span>
+              <small>[Year]</small>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         10. A PERSONAL LETTER
+         ============================================================ -->
+    <section id="letter" class="alt-bg">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Chapter Nine</span>
+          <h2 class="section-title">A Personal Letter</h2>
+          <div class="divider"><span>&#10022;</span></div>
+        </div>
+
+        <article class="letter-paper reveal">
+          <!-- EDIT: Personalize this letter -->
+          <div class="letter-salutation">Dear [HER NAME],</div>
+          <p>
+            [EDIT: Opening paragraph celebrating her life, growth, and the light she brings into the lives of the people around her.]
+          </p>
+          <p>
+            [EDIT: Middle paragraph recalling shared memories, moments of pride, and the qualities that make her truly one of a kind.]
+          </p>
+          <p>
+            [EDIT: Closing paragraph wishing her joy, courage, and fulfillment in every chapter still ahead.]
+          </p>
+          <div class="letter-signoff">
+            <span>With warmth and admiration,</span>
+            <strong>[YOUR NAME]</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       11. FOOTER
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-name">[HER FULL NAME]</div>
+      <p class="footer-message">
+        [EDIT: A brief closing message celebrating her story and the chapters yet to be written.]
+      </p>
+      <a href="#home" class="btn-primary" style="background: var(--gold); color: var(--burgundy-dark);">
+        Back to Top &uarr;
+      </a>
+      <p class="footer-copy">
+        &copy; <span id="copyrightYear"></span> [HER NAME]. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="backToTop" type="button" aria-label="Scroll back to top">&uarr;</button>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Optional audio slot: add your own mp3 file src="music.mp3" if desired -->
+  <audio id="bgMusic" loop preload="none">
+    <!-- <source src="your-music-file.mp3" type="audio/mpeg" /> -->
+  </audio>
+
+  <script>
+    /* ============================================================
+       1. PRELOADER
+       ============================================================ */
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => preloader.classList.add('hidden'), 350);
+    });
+
+    /* ============================================================
+       2. LIVE DIGITAL CLOCK & DATE
+       ============================================================ */
+    const liveClock = document.getElementById('liveClock');
+    const heroDate = document.getElementById('heroDate');
+    const copyrightYear = document.getElementById('copyrightYear');
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const dateStr = now.toLocaleDateString([], {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      if (liveClock) liveClock.textContent = timeStr;
+      if (heroDate) heroDate.textContent = dateStr;
+      if (copyrightYear) copyrightYear.textContent = now.getFullYear();
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* ============================================================
+       3. STICKY NAVBAR, BACK-TO-TOP & MOBILE MENU
+       ============================================================ */
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      navbar.classList.toggle('scrolled', y > 40);
+      backToTop.classList.toggle('show', y > 450);
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ============================================================
+       4. SCROLL REVEAL ANIMATIONS
+       ============================================================ */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ============================================================
+       5. INTERACTIVE TIMELINE
+       ============================================================ */
+    document.querySelectorAll('.timeline-item').forEach(item => {
+      const card = item.querySelector('.timeline-card');
+      const toggleItem = () => {
+        const isActive = item.classList.toggle('active');
+        card.setAttribute('aria-expanded', String(isActive));
+      };
+      card.addEventListener('click', toggleItem);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleItem();
+        }
+      });
+    });
+
+    /* ============================================================
+       6. PHOTO GALLERY LIGHTBOX
+       ============================================================ */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = item.dataset.caption || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    /* ============================================================
+       7. OPTIONAL BACKGROUND MUSIC TOGGLE (DISABLED BY DEFAULT)
+       Uses your <audio> source if provided; otherwise plays a soft
+       ambient Web Audio chord so the button always gives feedback.
+       ============================================================ */
+    const musicToggle = document.getElementById('musicToggle');
+    const musicText = document.getElementById('musicText');
+    const bgMusic = document.getElementById('bgMusic');
+    let audioCtx = null;
+    let ambientNodes = [];
+    let isPlaying = false;
+
+    function startAmbientTone() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.0]; // Soft C major chord
+      notes.forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.015;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        ambientNodes.push({ osc, gain });
+      });
+    }
+
+    function stopAmbientTone() {
+      ambientNodes.forEach(({ osc }) => {
+        try { osc.stop(); } catch (_) {}
+      });
+      ambientNodes = [];
+    }
+
+    musicToggle.addEventListener('click', async () => {
+      isPlaying = !isPlaying;
+      musicToggle.classList.toggle('active', isPlaying);
+      musicToggle.setAttribute('aria-pressed', String(isPlaying));
+      musicText.textContent = isPlaying ? 'Music On' : 'Music Off';
+
+      const hasAudioSource = bgMusic.querySelector('source') !== null;
+      if (isPlaying) {
+        if (hasAudioSource) {
+          try { await bgMusic.play(); } catch (_) {}
+        } else {
+          startAmbientTone();
+        }
+      } else {
+        if (hasAudioSource) bgMusic.pause();
+        stopAmbientTone();
+      }
+    });
+  </script>
+</body>
+</html>
